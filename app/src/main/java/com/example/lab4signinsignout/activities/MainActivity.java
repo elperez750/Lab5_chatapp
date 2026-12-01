@@ -49,9 +49,11 @@ public class MainActivity extends AppCompatActivity {
         setListeners();
     }
 
-    /** Connects the sign-out icon to its action. */
+    /** Connects the sign-out icon and new chat button to their actions. */
     private void setListeners() {
         binding.imagesSignOut.setOnClickListener(v -> signOut());
+        binding.fabNewChat.setOnClickListener(v ->
+                startActivity(new Intent(this, UserActivity.class)));
     }
 
     /** Reads the user's profile from Firestore and displays it. */
