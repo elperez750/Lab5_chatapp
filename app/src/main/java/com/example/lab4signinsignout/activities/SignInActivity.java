@@ -6,7 +6,7 @@ import android.util.Patterns;
 import android.view.View;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
-import com.example.lab4signinsignout.MainActivity;
+
 import com.example.lab4signinsignout.R;
 import com.example.lab4signinsignout.databinding.ActivitySignInBinding;
 import com.google.firebase.auth.FirebaseAuth;
