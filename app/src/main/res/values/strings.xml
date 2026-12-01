@@ -33,4 +33,9 @@
     <string name="sign_out_failed">Unable to sign out</string>
     <string name="profile_load_failed">Unable to load your profile</string>
     <string name="chat">Chat</string>
+    <string name="no_users_available">No user available</string>
+    <string name="users_load_failed">Unable to load users</string>
+    <string name="profile_image">Profile image</string>
+    <string name="new_chat">New chat</string>
+    <string name="back">Back</string>
 </resources>
