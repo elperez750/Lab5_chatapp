@@ -38,4 +38,7 @@
     <string name="profile_image">Profile image</string>
     <string name="new_chat">New chat</string>
     <string name="back">Back</string>
+    <string name="type_a_message">Type a message</string>
+    <string name="send_message">Send message</string>
+    <string name="user_info">User info</string>
 </resources>

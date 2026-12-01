@@ -1,5 +1,6 @@
 package com.example.lab4signinsignout.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
@@ -9,7 +10,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.lab4signinsignout.R;
 import com.example.lab4signinsignout.adapters.UsersAdapter;
 import com.example.lab4signinsignout.databinding.ActivityUserBinding;
+import com.example.lab4signinsignout.listeners.UserListener;
 import com.example.lab4signinsignout.models.User;
+import com.example.lab4signinsignout.utilities.Constants;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -19,7 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** Screen for selecting a user to chat with. */
-public class UserActivity extends AppCompatActivity {
+public class UserActivity extends AppCompatActivity implements UserListener {
     private ActivityUserBinding binding;
 
     @Override
@@ -71,9 +74,18 @@ public class UserActivity extends AppCompatActivity {
                         showErrorMessage(R.string.no_users_available);
                         return;
                     }
-                    binding.usersRecyclerView.setAdapter(new UsersAdapter(users));
+                    binding.usersRecyclerView.setAdapter(new UsersAdapter(users, this));
                     binding.usersRecyclerView.setVisibility(View.VISIBLE);
                 });
+    }
+
+    /** Opens a chat with the tapped user. */
+    @Override
+    public void onUserClicked(User user) {
+        Intent intent = new Intent(getApplicationContext(), ChatActivity.class);
+        intent.putExtra(Constants.KEY_USER, user);
+        startActivity(intent);
+        finish();
     }
 
     /** Shows a message in place of the user list. */

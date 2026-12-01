@@ -10,6 +10,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.lab4signinsignout.databinding.ItemContainerUserBinding;
+import com.example.lab4signinsignout.listeners.UserListener;
 import com.example.lab4signinsignout.models.User;
 
 import java.util.List;
@@ -18,8 +19,11 @@ import java.util.List;
 public class UsersAdapter extends RecyclerView.Adapter<UsersAdapter.UserViewHolder> {
     private final List<User> users;
 
-    public UsersAdapter(List<User> users) {
+    private final UserListener userListener;
+
+    public UsersAdapter(List<User> users, UserListener userListener) {
         this.users = users;
+        this.userListener = userListener;
     }
 
     @NonNull
@@ -61,6 +65,7 @@ public class UsersAdapter extends RecyclerView.Adapter<UsersAdapter.UserViewHold
             // Rows are reused, so clear the old photo if this user has none.
             binding.imageProfile.setImageBitmap(
                     user.image == null ? null : getUserImage(user.image));
+            binding.getRoot().setOnClickListener(v -> userListener.onUserClicked(user));
         }
     }
 }
