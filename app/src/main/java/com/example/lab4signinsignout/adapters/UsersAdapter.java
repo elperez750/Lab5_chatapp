@@ -21,11 +21,24 @@ public class UsersAdapter extends RecyclerView.Adapter<UsersAdapter.UserViewHold
 
     private final UserListener userListener;
 
+    /**
+     * Creates an adapter for the list of users.
+     *
+     * @param users the users to show
+     * @param userListener told when a user row is tapped
+     */
     public UsersAdapter(List<User> users, UserListener userListener) {
         this.users = users;
         this.userListener = userListener;
     }
 
+    /**
+     * Creates a user row.
+     *
+     * @param parent the list that will hold the row
+     * @param viewType the kind of row (only one is used)
+     * @return a holder for the new row
+     */
     @NonNull
     @Override
     public UserViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -34,11 +47,22 @@ public class UsersAdapter extends RecyclerView.Adapter<UsersAdapter.UserViewHold
         return new UserViewHolder(binding);
     }
 
+    /**
+     * Fills a row with the user at the given position.
+     *
+     * @param holder the row to fill
+     * @param position the user's position in the list
+     */
     @Override
     public void onBindViewHolder(@NonNull UserViewHolder holder, int position) {
         holder.setUserData(users.get(position));
     }
 
+    /**
+     * Counts the users in the list.
+     *
+     * @return the number of users
+     */
     @Override
     public int getItemCount() {
         return users.size();
@@ -54,11 +78,21 @@ public class UsersAdapter extends RecyclerView.Adapter<UsersAdapter.UserViewHold
     class UserViewHolder extends RecyclerView.ViewHolder {
         private final ItemContainerUserBinding binding;
 
+        /**
+         * Creates a holder for a user row.
+         *
+         * @param itemBinding the views of the row
+         */
         UserViewHolder(ItemContainerUserBinding itemBinding) {
             super(itemBinding.getRoot());
             binding = itemBinding;
         }
 
+        /**
+         * Shows a user's name, email and photo, and opens their chat when tapped.
+         *
+         * @param user the user to show
+         */
         void setUserData(User user) {
             binding.textName.setText(user.name);
             binding.textEmail.setText(user.email);

@@ -2,14 +2,10 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <!-- Account silhouette and confirmation badge inside the adaptive icon safe area. -->
+    <!-- Chat bubbles inside the adaptive icon safe area. The dots are holes so they work in themed icons. -->
+    <path android:fillColor="#B3FFFFFF"
+        android:pathData="M52,26H70A10,10 0 0 1 80,36V44A10,10 0 0 1 70,54H52A10,10 0 0 1 42,44V36A10,10 0 0 1 52,26ZM75,52L79,65L63,53Z" />
     <path android:fillColor="#FFFFFFFF"
-        android:pathData="M48,30a11,11 0,1 0,0 22a11,11 0,1 0,0 -22M29,73C29,61 37,56 48,56C59,56 67,61 67,73L67,76L29,76Z" />
-    <path android:fillColor="@color/primary"
-        android:pathData="M70,53a15,15 0,1 0,0 30a15,15 0,1 0,0 -30" />
-    <path android:fillColor="#FFFFFFFF"
-        android:pathData="M70,56a12,12 0,1 0,0 24a12,12 0,1 0,0 -24" />
-    <path android:fillColor="#00000000" android:strokeColor="@color/primary"
-        android:strokeWidth="3.5" android:strokeLineCap="round" android:strokeLineJoin="round"
-        android:pathData="M64,68L68,72L76,64" />
+        android:fillType="evenOdd"
+        android:pathData="M38,40H58A10,10 0 0 1 68,50V58A10,10 0 0 1 58,68H38A10,10 0 0 1 28,58V50A10,10 0 0 1 38,40ZM33,66L30,79L47,67ZM35.8,54a3.2,3.2 0 1,0 6.4,0a3.2,3.2 0 1,0 -6.4,0ZM44.8,54a3.2,3.2 0 1,0 6.4,0a3.2,3.2 0 1,0 -6.4,0ZM53.8,54a3.2,3.2 0 1,0 6.4,0a3.2,3.2 0 1,0 -6.4,0Z" />
 </vector>

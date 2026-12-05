@@ -25,6 +25,11 @@ import java.util.List;
 public class UserActivity extends AppCompatActivity implements UserListener {
     private ActivityUserBinding binding;
 
+    /**
+     * Sets up the user list screen and loads the users.
+     *
+     * @param savedInstanceState previously saved activity state
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -34,6 +39,9 @@ public class UserActivity extends AppCompatActivity implements UserListener {
         getUsers();
     }
 
+    /**
+     * Connects the back button to its action.
+     */
     private void setListeners() {
         binding.imageBack.setOnClickListener(v ->
                 getOnBackPressedDispatcher().onBackPressed());
@@ -94,10 +102,20 @@ public class UserActivity extends AppCompatActivity implements UserListener {
         binding.textErrorMessage.setVisibility(View.VISIBLE);
     }
 
+    /**
+     * Shows a short message.
+     *
+     * @param message text to display
+     */
     private void showToast(String message) {
         Toast.makeText(getApplicationContext(), message, Toast.LENGTH_SHORT).show();
     }
 
+    /**
+     * Shows or hides the progress indicator.
+     *
+     * @param isLoading whether the user list is loading
+     */
     private void loading(boolean isLoading) {
         binding.progressBar.setVisibility(isLoading ? View.VISIBLE : View.INVISIBLE);
     }

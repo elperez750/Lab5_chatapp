@@ -22,6 +22,13 @@ public class ChatAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private final List<ChatMessage> chatMessages;
     private final String senderId;
 
+    /**
+     * Creates an adapter for the messages in one chat.
+     *
+     * @param receiverProfileImage the other user's photo, or null if they have none
+     * @param chatMessages the messages to show, oldest first
+     * @param senderId the ID of the signed-in user, used to tell sent from received
+     */
     public ChatAdapter(Bitmap receiverProfileImage, List<ChatMessage> chatMessages,
                        String senderId) {
         this.receiverProfileImage = receiverProfileImage;
@@ -29,6 +36,13 @@ public class ChatAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         this.senderId = senderId;
     }
 
+    /**
+     * Creates a sent or received message row.
+     *
+     * @param parent the list that will hold the row
+     * @param viewType which kind of row to create
+     * @return a holder for the new row
+     */
     @NonNull
     @Override
     public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -42,6 +56,12 @@ public class ChatAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         }
     }
 
+    /**
+     * Fills a row with the message at the given position.
+     *
+     * @param holder the row to fill
+     * @param position the message's position in the list
+     */
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
         if (getItemViewType(position) == VIEW_TYPE_SENT) {
@@ -52,6 +72,11 @@ public class ChatAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         }
     }
 
+    /**
+     * Counts the messages in the chat.
+     *
+     * @return the number of messages
+     */
     @Override
     public int getItemCount() {
         return chatMessages.size();
@@ -71,11 +96,21 @@ public class ChatAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     static class SentMessageViewHolder extends RecyclerView.ViewHolder {
         private final ItemContainerSentMessageBinding binding;
 
+        /**
+         * Creates a holder for a sent message row.
+         *
+         * @param itemBinding the views of the row
+         */
         SentMessageViewHolder(ItemContainerSentMessageBinding itemBinding) {
             super(itemBinding.getRoot());
             binding = itemBinding;
         }
 
+        /**
+         * Shows a sent message and its time.
+         *
+         * @param chatMessage the message to show
+         */
         void setData(ChatMessage chatMessage) {
             binding.textMessage.setText(chatMessage.message);
             binding.textDateTime.setText(chatMessage.dateTime);
@@ -86,11 +121,22 @@ public class ChatAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     static class ReceiverMessageViewHolder extends RecyclerView.ViewHolder {
         private final ItemContainerReceivedMessageBinding binding;
 
+        /**
+         * Creates a holder for a received message row.
+         *
+         * @param itemBinding the views of the row
+         */
         ReceiverMessageViewHolder(ItemContainerReceivedMessageBinding itemBinding) {
             super(itemBinding.getRoot());
             binding = itemBinding;
         }
 
+        /**
+         * Shows a received message, its time and the sender's photo.
+         *
+         * @param chatMessage the message to show
+         * @param receiverProfileImage the sender's photo, or null if they have none
+         */
         void setData(ChatMessage chatMessage, Bitmap receiverProfileImage) {
             binding.textMessage.setText(chatMessage.message);
             binding.textDateTime.setText(chatMessage.dateTime);

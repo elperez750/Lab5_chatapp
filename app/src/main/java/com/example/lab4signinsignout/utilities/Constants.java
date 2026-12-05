@@ -9,6 +9,9 @@ public final class Constants {
     public static final String KEY_MESSAGE = "message";
     public static final String KEY_TIMESTAMP = "timestamp";
 
+    /**
+     * Prevents creating instances of this constants class.
+     */
     private Constants() {
     }
 }
